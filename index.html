@@ -1,0 +1,537 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark" />
+    <title>NexGen IT Workspace</title>
+
+    <!-- Tailwind CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              display: ["ui-sans-serif", "system-ui", "Segoe UI", "Inter", "Roboto", "Arial", "sans-serif"],
+            },
+            keyframes: {
+              floaty: {
+                "0%, 100%": { transform: "translateY(0px)" },
+                "50%": { transform: "translateY(-10px)" },
+              },
+              shimmer: {
+                "0%": { transform: "translateX(-40%)" },
+                "100%": { transform: "translateX(140%)" },
+              },
+              pulseGlow: {
+                "0%, 100%": { opacity: 0.35 },
+                "50%": { opacity: 0.75 },
+              },
+            },
+            animation: {
+              floaty: "floaty 7s ease-in-out infinite",
+              shimmer: "shimmer 2.2s ease-in-out infinite",
+              pulseGlow: "pulseGlow 3.5s ease-in-out infinite",
+            },
+            boxShadow: {
+              glass: "0 0 0 1px rgba(255,255,255,0.08) inset, 0 30px 90px rgba(0,0,0,0.55)",
+              neon: "0 0 0 1px rgba(255,255,255,0.10) inset, 0 22px 70px rgba(0,0,0,0.65), 0 0 30px rgba(56,189,248,0.12)",
+            },
+          },
+        },
+      };
+    </script>
+
+    <style>
+      /* Subtle grain for cinematic feel */
+      .grain::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        background-image:
+          url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)' opacity='.22'/%3E%3C/svg%3E");
+        mix-blend-mode: overlay;
+        opacity: 0.22;
+      }
+
+      /* Nice scrollbars (optional) */
+      *::-webkit-scrollbar { width: 10px; height: 10px; }
+      *::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.10); border-radius: 999px; }
+      *::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.16); }
+
+      /* Animated “live” bars */
+      @keyframes barSlide {
+        0% { transform: translateX(-60%); opacity: 0.25; }
+        40% { opacity: 0.55; }
+        100% { transform: translateX(160%); opacity: 0.18; }
+      }
+      .bar-sheen::after{
+        content:"";
+        position:absolute;
+        inset:-2px;
+        background: linear-gradient(90deg, transparent, rgba(255,255,255,0.22), transparent);
+        transform: translateX(-60%);
+        animation: barSlide 2.7s linear infinite;
+      }
+
+      /* Accessible focus */
+      .focus-ring:focus-visible{
+        outline: none;
+        box-shadow: 0 0 0 2px rgba(56,189,248,.65), 0 0 0 6px rgba(56,189,248,.18);
+      }
+    </style>
+  </head>
+
+  <body class="grain min-h-screen bg-[#070913] text-white font-display">
+    <!-- Cinematic background -->
+    <div class="fixed inset-0 -z-10">
+      <div class="absolute inset-0 bg-gradient-to-br from-[#070913] via-[#0A0E1F] to-[#05070F]"></div>
+      <div class="absolute -top-24 -left-24 h-[34rem] w-[34rem] rounded-full bg-cyan-500/10 blur-3xl animate-pulseGlow"></div>
+      <div class="absolute top-24 -right-24 h-[28rem] w-[28rem] rounded-full bg-fuchsia-500/10 blur-3xl animate-pulseGlow"></div>
+      <div class="absolute bottom-[-10rem] left-[20%] h-[30rem] w-[30rem] rounded-full bg-indigo-500/12 blur-3xl animate-pulseGlow"></div>
+      <div class="absolute inset-0 bg-[radial-gradient(1200px_600px_at_50%_10%,rgba(56,189,248,0.12),transparent_60%),radial-gradient(900px_520px_at_10%_60%,rgba(168,85,247,0.10),transparent_55%),radial-gradient(700px_520px_at_90%_70%,rgba(99,102,241,0.10),transparent_55%)]"></div>
+      <div class="absolute inset-0 opacity-[0.07]" style="background-image: linear-gradient(rgba(255,255,255,0.9) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.9) 1px, transparent 1px); background-size: 44px 44px;"></div>
+    </div>
+
+    <main class="mx-auto w-full max-w-6xl px-6 py-10 lg:py-14">
+      <!-- Top header -->
+      <section class="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+        <div class="space-y-2">
+          <div class="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] px-3 py-1 shadow-glass">
+            <span class="h-2.5 w-2.5 rounded-full bg-emerald-400/90 shadow-[0_0_22px_rgba(52,211,153,0.35)]"></span>
+            <span class="text-xs tracking-[0.18em] text-white/70 uppercase">NexGen IT Workspace</span>
+          </div>
+          <h1 class="text-3xl font-semibold tracking-tight sm:text-4xl">
+            Welcome, <span class="text-cyan-200">Rubab Akmal</span>
+          </h1>
+          <p class="max-w-2xl text-sm text-white/65">
+            A cinematic, glass-first dashboard for your core IT domains—quick access, live system readouts, and a professional command-center vibe.
+          </p>
+        </div>
+
+        <div class="grid w-full gap-4 sm:grid-cols-2 lg:w-auto lg:grid-cols-1">
+          <!-- Clock -->
+          <div class="relative overflow-hidden rounded-2xl border border-white/10 bg-white/[0.04] p-5 shadow-neon">
+            <div class="absolute -top-10 -right-10 h-32 w-32 rounded-full bg-cyan-500/10 blur-2xl"></div>
+            <div class="flex items-start justify-between gap-6">
+              <div>
+                <div class="text-xs uppercase tracking-[0.20em] text-white/60">Local time</div>
+                <div class="mt-1 text-3xl font-semibold tabular-nums" id="clock">--:--:--</div>
+                <div class="mt-1 text-sm text-white/60" id="clockSub">---</div>
+              </div>
+              <div class="hidden sm:block">
+                <div class="rounded-xl border border-white/10 bg-white/[0.03] px-3 py-2 text-xs text-white/70">
+                  <div class="flex items-center justify-between gap-3">
+                    <span class="text-white/55">Session</span>
+                    <span class="font-medium text-white/80" id="sessionUptime">00:00:00</span>
+                  </div>
+                  <div class="mt-1 h-px bg-white/10"></div>
+                  <div class="mt-1 flex items-center justify-between gap-3">
+                    <span class="text-white/55">Focus</span>
+                    <span class="font-medium text-white/80">Operations</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="pointer-events-none absolute inset-0">
+              <div class="absolute top-0 left-0 h-full w-1/2 bg-gradient-to-r from-transparent via-white/[0.06] to-transparent blur-xl animate-shimmer"></div>
+            </div>
+          </div>
+
+          <!-- Quick controls -->
+          <div class="rounded-2xl border border-white/10 bg-white/[0.03] p-4 shadow-glass">
+            <div class="flex flex-wrap items-center gap-2">
+              <button id="btnRefresh" class="focus-ring inline-flex items-center gap-2 rounded-xl border border-white/10 bg-white/[0.04] px-3 py-2 text-sm text-white/80 hover:bg-white/[0.07] active:scale-[0.99] transition">
+                <span class="inline-block h-2 w-2 rounded-full bg-cyan-300/90"></span>
+                Refresh status
+              </button>
+              <button id="btnPulse" class="focus-ring inline-flex items-center gap-2 rounded-xl border border-white/10 bg-white/[0.02] px-3 py-2 text-sm text-white/75 hover:bg-white/[0.06] active:scale-[0.99] transition">
+                Toggle glow
+              </button>
+              <span class="ml-auto text-xs text-white/55">v1.0</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Status cards -->
+      <section class="mt-8 grid gap-4 md:grid-cols-3">
+        <div class="relative overflow-hidden rounded-2xl border border-white/10 bg-white/[0.035] p-5 shadow-glass">
+          <div class="flex items-center justify-between">
+            <div>
+              <div class="text-xs uppercase tracking-[0.18em] text-white/60">Network</div>
+              <div class="mt-1 text-lg font-semibold">Link quality</div>
+            </div>
+            <div class="rounded-full border border-white/10 bg-white/[0.03] px-3 py-1 text-xs text-white/70">
+              <span class="text-emerald-300/90">Stable</span>
+            </div>
+          </div>
+          <div class="mt-4 space-y-2">
+            <div class="flex items-center justify-between text-xs text-white/60">
+              <span>Throughput</span>
+              <span class="tabular-nums" id="netVal">--%</span>
+            </div>
+            <div class="relative h-3 overflow-hidden rounded-full bg-white/10">
+              <div class="bar-sheen relative h-full rounded-full bg-gradient-to-r from-cyan-400/80 via-emerald-300/70 to-cyan-400/80" id="netBar" style="width: 0%"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="relative overflow-hidden rounded-2xl border border-white/10 bg-white/[0.035] p-5 shadow-glass">
+          <div class="flex items-center justify-between">
+            <div>
+              <div class="text-xs uppercase tracking-[0.18em] text-white/60">Compute</div>
+              <div class="mt-1 text-lg font-semibold">CPU utilization</div>
+            </div>
+            <div class="rounded-full border border-white/10 bg-white/[0.03] px-3 py-1 text-xs text-white/70">
+              <span class="text-cyan-200/90">Live</span>
+            </div>
+          </div>
+          <div class="mt-4 space-y-2">
+            <div class="flex items-center justify-between text-xs text-white/60">
+              <span>Load</span>
+              <span class="tabular-nums" id="cpuVal">--%</span>
+            </div>
+            <div class="relative h-3 overflow-hidden rounded-full bg-white/10">
+              <div class="bar-sheen relative h-full rounded-full bg-gradient-to-r from-fuchsia-400/70 via-indigo-300/70 to-cyan-300/70" id="cpuBar" style="width: 0%"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="relative overflow-hidden rounded-2xl border border-white/10 bg-white/[0.035] p-5 shadow-glass">
+          <div class="flex items-center justify-between">
+            <div>
+              <div class="text-xs uppercase tracking-[0.18em] text-white/60">Storage</div>
+              <div class="mt-1 text-lg font-semibold">Disk health</div>
+            </div>
+            <div class="rounded-full border border-white/10 bg-white/[0.03] px-3 py-1 text-xs text-white/70">
+              <span class="text-emerald-200/90" id="diskState">OK</span>
+            </div>
+          </div>
+          <div class="mt-4 space-y-2">
+            <div class="flex items-center justify-between text-xs text-white/60">
+              <span>Capacity</span>
+              <span class="tabular-nums" id="diskVal">--%</span>
+            </div>
+            <div class="relative h-3 overflow-hidden rounded-full bg-white/10">
+              <div class="bar-sheen relative h-full rounded-full bg-gradient-to-r from-emerald-300/70 via-cyan-300/70 to-violet-300/70" id="diskBar" style="width: 0%"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Main grid -->
+      <section class="mt-6 grid gap-4 lg:grid-cols-12">
+        <!-- Topic tiles -->
+        <div class="lg:col-span-8 rounded-3xl border border-white/10 bg-white/[0.03] p-5 shadow-neon">
+          <div class="flex items-center justify-between gap-4">
+            <div>
+              <div class="text-xs uppercase tracking-[0.18em] text-white/60">Topics</div>
+              <div class="mt-1 text-xl font-semibold">IT quick tiles</div>
+            </div>
+            <div class="hidden sm:flex items-center gap-2 text-xs text-white/55">
+              <span class="inline-block h-2 w-2 rounded-full bg-cyan-300/80"></span>
+              Click a tile to spotlight the domain
+            </div>
+          </div>
+
+          <div class="mt-5 grid gap-3 sm:grid-cols-2">
+            <!-- Tile template: clickable + glass -->
+            <a href="#topic-networking" data-topic="Networking" class="focus-ring group relative overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-br from-white/[0.06] to-white/[0.02] p-4 shadow-glass transition hover:-translate-y-0.5 hover:bg-white/[0.07] active:translate-y-0">
+              <div class="absolute -top-10 -left-12 h-28 w-28 rounded-full bg-cyan-400/12 blur-2xl group-hover:bg-cyan-400/16 transition"></div>
+              <div class="flex items-start justify-between gap-4">
+                <div>
+                  <div class="text-sm font-semibold">Networking</div>
+                  <div class="mt-1 text-xs text-white/60">Routing, switching, QoS, troubleshooting</div>
+                </div>
+                <div class="rounded-xl border border-white/10 bg-white/[0.03] px-2.5 py-1 text-xs text-white/70">Layer 2–7</div>
+              </div>
+              <div class="mt-4 flex items-center gap-2 text-xs text-white/55">
+                <span class="inline-block h-2 w-2 rounded-full bg-emerald-300/80"></span>
+                Healthy • Latency in range
+              </div>
+            </a>
+
+            <a href="#topic-virtualization" data-topic="Virtualization" class="focus-ring group relative overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-br from-white/[0.06] to-white/[0.02] p-4 shadow-glass transition hover:-translate-y-0.5 hover:bg-white/[0.07] active:translate-y-0">
+              <div class="absolute -top-10 -left-12 h-28 w-28 rounded-full bg-fuchsia-400/12 blur-2xl group-hover:bg-fuchsia-400/16 transition"></div>
+              <div class="flex items-start justify-between gap-4">
+                <div>
+                  <div class="text-sm font-semibold">Virtualization</div>
+                  <div class="mt-1 text-xs text-white/60">Hypervisors, clusters, snapshots, HA</div>
+                </div>
+                <div class="rounded-xl border border-white/10 bg-white/[0.03] px-2.5 py-1 text-xs text-white/70">VM/CT</div>
+              </div>
+              <div class="mt-4 flex items-center gap-2 text-xs text-white/55">
+                <span class="inline-block h-2 w-2 rounded-full bg-cyan-300/80"></span>
+                Live • Scheduler stable
+              </div>
+            </a>
+
+            <a href="#topic-cloud" data-topic="Cloud" class="focus-ring group relative overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-br from-white/[0.06] to-white/[0.02] p-4 shadow-glass transition hover:-translate-y-0.5 hover:bg-white/[0.07] active:translate-y-0">
+              <div class="absolute -top-10 -left-12 h-28 w-28 rounded-full bg-indigo-400/12 blur-2xl group-hover:bg-indigo-400/16 transition"></div>
+              <div class="flex items-start justify-between gap-4">
+                <div>
+                  <div class="text-sm font-semibold">Cloud</div>
+                  <div class="mt-1 text-xs text-white/60">IAM, cost, scaling, observability</div>
+                </div>
+                <div class="rounded-xl border border-white/10 bg-white/[0.03] px-2.5 py-1 text-xs text-white/70">Ops</div>
+              </div>
+              <div class="mt-4 flex items-center gap-2 text-xs text-white/55">
+                <span class="inline-block h-2 w-2 rounded-full bg-emerald-300/80"></span>
+                Optimized • Budget aligned
+              </div>
+            </a>
+
+            <a href="#topic-security" data-topic="Security" class="focus-ring group relative overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-br from-white/[0.06] to-white/[0.02] p-4 shadow-glass transition hover:-translate-y-0.5 hover:bg-white/[0.07] active:translate-y-0">
+              <div class="absolute -top-10 -left-12 h-28 w-28 rounded-full bg-emerald-400/10 blur-2xl group-hover:bg-emerald-400/14 transition"></div>
+              <div class="flex items-start justify-between gap-4">
+                <div>
+                  <div class="text-sm font-semibold">Security</div>
+                  <div class="mt-1 text-xs text-white/60">Hardening, SIEM, MFA, incident response</div>
+                </div>
+                <div class="rounded-xl border border-white/10 bg-white/[0.03] px-2.5 py-1 text-xs text-white/70">Zero Trust</div>
+              </div>
+              <div class="mt-4 flex items-center gap-2 text-xs text-white/55">
+                <span class="inline-block h-2 w-2 rounded-full bg-cyan-300/80"></span>
+                Monitored • Alerts normal
+              </div>
+            </a>
+          </div>
+
+          <div class="mt-5 rounded-2xl border border-white/10 bg-white/[0.02] p-4">
+            <div class="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+              <div>
+                <div class="text-xs uppercase tracking-[0.18em] text-white/60">Spotlight</div>
+                <div class="mt-1 text-base font-semibold" id="spotlightTitle">Select a tile to focus</div>
+              </div>
+              <div class="text-xs text-white/55" id="spotlightMeta">Awaiting input…</div>
+            </div>
+            <div class="mt-3 text-sm text-white/65" id="spotlightBody">
+              Click “Networking”, “Virtualization”, “Cloud”, or “Security” to bring that domain into focus with a quick action hint.
+            </div>
+          </div>
+        </div>
+
+        <!-- Side panel -->
+        <div class="lg:col-span-4 space-y-4">
+          <div class="rounded-3xl border border-white/10 bg-white/[0.03] p-5 shadow-glass animate-floaty">
+            <div class="flex items-start justify-between gap-4">
+              <div>
+                <div class="text-xs uppercase tracking-[0.18em] text-white/60">System briefing</div>
+                <div class="mt-1 text-xl font-semibold">Today’s focus</div>
+              </div>
+              <div class="rounded-2xl border border-white/10 bg-white/[0.03] px-3 py-1 text-xs text-white/70">
+                <span class="text-cyan-200/90">Cinematic</span>
+              </div>
+            </div>
+
+            <div class="mt-4 space-y-3 text-sm text-white/70">
+              <div class="flex items-center justify-between">
+                <span class="text-white/55">Primary objective</span>
+                <span class="font-medium text-white/85">Operational readiness</span>
+              </div>
+              <div class="h-px bg-white/10"></div>
+              <div class="flex items-center justify-between">
+                <span class="text-white/55">Status cadence</span>
+                <span class="font-medium text-white/85">Every 1.5s</span>
+              </div>
+              <div class="h-px bg-white/10"></div>
+              <div class="flex items-center justify-between">
+                <span class="text-white/55">Mode</span>
+                <span class="font-medium text-white/85">Glass UI</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="rounded-3xl border border-white/10 bg-white/[0.03] p-5 shadow-glass">
+            <div class="flex items-center justify-between">
+              <div>
+                <div class="text-xs uppercase tracking-[0.18em] text-white/60">Quick actions</div>
+                <div class="mt-1 text-lg font-semibold">Shortcuts</div>
+              </div>
+              <div class="text-xs text-white/55">Keyboard-friendly</div>
+            </div>
+
+            <div class="mt-4 grid gap-3">
+              <button class="focus-ring rounded-2xl border border-white/10 bg-white/[0.02] px-4 py-3 text-left hover:bg-white/[0.06] transition" id="actionPing">
+                <div class="flex items-center justify-between">
+                  <div class="font-medium text-white/85">Run connectivity check</div>
+                  <span class="text-xs text-white/55">Ctrl + K</span>
+                </div>
+                <div class="mt-1 text-sm text-white/60">Simulated ping + jitter snapshot</div>
+              </button>
+
+              <button class="focus-ring rounded-2xl border border-white/10 bg-white/[0.02] px-4 py-3 text-left hover:bg-white/[0.06] transition" id="actionSnapshot">
+                <div class="flex items-center justify-between">
+                  <div class="font-medium text-white/85">Create VM snapshot</div>
+                  <span class="text-xs text-white/55">Ctrl + S</span>
+                </div>
+                <div class="mt-1 text-sm text-white/60">Simulated snapshot task with status</div>
+              </button>
+            </div>
+
+            <div class="mt-4 rounded-2xl border border-white/10 bg-black/20 p-4">
+              <div class="text-xs uppercase tracking-[0.18em] text-white/60">Console</div>
+              <div class="mt-2 space-y-1 text-xs text-white/70" id="console">
+                <div><span class="text-white/45">[boot]</span> Workspace initialized.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <footer class="mt-10 flex flex-col gap-2 border-t border-white/10 pt-6 text-xs text-white/55 sm:flex-row sm:items-center sm:justify-between">
+        <div>© <span id="year"></span> NexGen IT Workspace</div>
+        <div class="text-white/45">Built with Tailwind CSS • Glassmorphism • Dark cinematic theme</div>
+      </footer>
+    </main>
+
+    <script>
+      const $ = (id) => document.getElementById(id);
+
+      const sessionStart = Date.now();
+      const fmt2 = (n) => String(n).padStart(2, "0");
+      const clamp = (v, min, max) => Math.max(min, Math.min(max, v));
+
+      function logToConsole(message, kind = "info") {
+        const row = document.createElement("div");
+        const ts = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+        const color =
+          kind === "ok" ? "text-emerald-300/80" :
+          kind === "warn" ? "text-amber-300/80" :
+          kind === "err" ? "text-rose-300/80" : "text-cyan-200/70";
+
+        row.innerHTML = `<span class="text-white/45">[${ts}]</span> <span class="${color}">${message}</span>`;
+        $("console").appendChild(row);
+        $("console").scrollTop = $("console").scrollHeight;
+      }
+
+      function updateClock() {
+        const now = new Date();
+        const time = now.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+        const date = now.toLocaleDateString([], { weekday: "long", year: "numeric", month: "short", day: "2-digit" });
+        $("clock").textContent = time;
+        $("clockSub").textContent = date;
+
+        const diff = Math.floor((Date.now() - sessionStart) / 1000);
+        const h = Math.floor(diff / 3600);
+        const m = Math.floor((diff % 3600) / 60);
+        const s = diff % 60;
+        $("sessionUptime").textContent = `${fmt2(h)}:${fmt2(m)}:${fmt2(s)}`;
+      }
+
+      function seededJitter(base, spread) {
+        return base + (Math.random() * 2 - 1) * spread;
+      }
+
+      function setBar(idBar, idVal, value) {
+        const v = clamp(Math.round(value), 0, 100);
+        $(idBar).style.width = `${v}%`;
+        $(idVal).textContent = `${v}%`;
+      }
+
+      function refreshStatus({ loud = false } = {}) {
+        const net = clamp(seededJitter(86, 10), 50, 99);
+        const cpu = clamp(seededJitter(42, 25), 6, 95);
+        const disk = clamp(seededJitter(73, 12), 40, 95);
+
+        setBar("netBar", "netVal", net);
+        setBar("cpuBar", "cpuVal", cpu);
+        setBar("diskBar", "diskVal", disk);
+
+        const diskState = disk > 88 ? "Monitor" : "OK";
+        $("diskState").textContent = diskState;
+        $("diskState").className = disk > 88 ? "text-amber-200/90" : "text-emerald-200/90";
+
+        if (loud) {
+          logToConsole(`Status refreshed • Network ${Math.round(net)}% • CPU ${Math.round(cpu)}% • Disk ${Math.round(disk)}%`, "ok");
+        }
+      }
+
+      const topicCopy = {
+        Networking: {
+          meta: "Routing • Switching • QoS",
+          body: "Validate uplinks, confirm VLAN trunks, and review latency/jitter before changes. Use packet capture only when you can reproduce the issue consistently.",
+        },
+        Virtualization: {
+          meta: "Hypervisors • HA • Snapshots",
+          body: "Keep snapshots short-lived, validate datastore headroom, and verify HA admission control after major resource moves. Document rollbacks before patch windows.",
+        },
+        Cloud: {
+          meta: "IAM • Scaling • Observability",
+          body: "Enforce least privilege, tag everything, and build dashboards around SLOs. Watch cost anomalies and autoscaling events before peak traffic periods.",
+        },
+        Security: {
+          meta: "Hardening • MFA • SIEM",
+          body: "Prioritize patching on exposed services, enforce MFA for privileged access, and tune alerting to reduce noise. Practice an incident playbook quarterly.",
+        },
+      };
+
+      function setSpotlight(topic) {
+        const t = topicCopy[topic];
+        if (!t) return;
+        $("spotlightTitle").textContent = topic;
+        $("spotlightMeta").textContent = t.meta;
+        $("spotlightBody").textContent = t.body;
+        logToConsole(`Spotlight set to ${topic}.`, "info");
+      }
+
+      function wireTiles() {
+        document.querySelectorAll("[data-topic]").forEach((a) => {
+          a.addEventListener("click", (e) => {
+            e.preventDefault();
+            const topic = a.getAttribute("data-topic");
+            setSpotlight(topic);
+          });
+        });
+      }
+
+      function wireActions() {
+        $("btnRefresh").addEventListener("click", () => refreshStatus({ loud: true }));
+        $("btnPulse").addEventListener("click", () => {
+          document.querySelectorAll(".animate-pulseGlow").forEach((el) => el.classList.toggle("animate-pulseGlow"));
+          logToConsole("Background glow toggled.", "info");
+        });
+
+        $("actionPing").addEventListener("click", () => {
+          const latency = clamp(seededJitter(18, 9), 4, 65).toFixed(1);
+          const jitter = clamp(seededJitter(3.2, 2.1), 0.2, 12).toFixed(1);
+          logToConsole(`Connectivity check • latency ${latency}ms • jitter ${jitter}ms`, "ok");
+        });
+
+        $("actionSnapshot").addEventListener("click", () => {
+          logToConsole("Snapshot task queued • VM: NexGen-01", "warn");
+          setTimeout(() => logToConsole("Snapshot completed • integrity verified", "ok"), 900);
+        });
+
+        // Optional hotkeys (when not typing in inputs)
+        window.addEventListener("keydown", (e) => {
+          if (e.target && ["INPUT", "TEXTAREA"].includes(e.target.tagName)) return;
+          if (e.ctrlKey && e.key.toLowerCase() === "k") {
+            e.preventDefault();
+            $("actionPing").click();
+          }
+          if (e.ctrlKey && e.key.toLowerCase() === "s") {
+            e.preventDefault();
+            $("actionSnapshot").click();
+          }
+        });
+      }
+
+      function boot() {
+        $("year").textContent = String(new Date().getFullYear());
+        wireTiles();
+        wireActions();
+
+        updateClock();
+        refreshStatus();
+        setInterval(updateClock, 250);
+        setInterval(refreshStatus, 1500);
+      }
+
+      boot();
+    </script>
+  </body>
+</html>
